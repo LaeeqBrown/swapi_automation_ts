@@ -32,19 +32,52 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+      
+name: TypeScript Playwright Tests
 
-      - name: Execute TypeScript tests
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run TypeScript Tests
+    runs-on: [self-hosted, linux, x64, ubuntu, docker, qa-automation]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check runner environment
+        run: |
+          echo "Runner: $(hostname)"
+          echo "User: $(whoami)"
+          cat /etc/os-release
+          node --version
+          npm --version
+
+      - name: Install Playwright system dependencies
+        run: sudo npx playwright install-deps chromium
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      - name: Verify Playwright installation
+        run: npx playwright --version
+
+      - name: Run TypeScript tests
         run: npx playwright test
 
-      - name: Upload test results
+      - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: typescript-test-results
-          path: |
-            playwright-report/
-            test-results/
+          name: playwright-test-report
+          path: playwright-report/
           if-no-files-found: ignore
           retention-days: 7
