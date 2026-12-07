@@ -1,0 +1,50 @@
+
+name: Ubuntu Docker TypeScript Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  typescript-tests:
+    runs-on: [self-hosted, linux, x64, ubuntu, docker, qa-automation]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Ubuntu environment
+        run: |
+          echo "Running TypeScript tests on Ubuntu Docker Runner"
+          whoami
+          hostname
+          cat /etc/os-release
+
+      - name: Check Node.js and npm
+        run: |
+          node --version
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Execute TypeScript tests
+        run: npx playwright test
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typescript-test-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
