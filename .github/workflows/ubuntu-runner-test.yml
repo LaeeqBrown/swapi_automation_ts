@@ -8,15 +8,31 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   typescript-tests:
     runs-on: [self-hosted, linux, x64, ubuntu, docker, swapi-automation-tests]
 
     steps:
-      - name: Checkout repository
+      # 1. Clean existing workspace and pull latest project
+      - name: Checkout latest project version
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          clean: true
+          persist-credentials: false
 
+      - name: Verify project version
+        run: |
+          echo "Project: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $(git rev-parse HEAD)"
+          echo "Latest checked-out project files:"
+          ls -la
+
+      # 2. Check runner environment
       - name: Check runner environment
         run: |
           echo "Runner: $(hostname)"
@@ -25,18 +41,31 @@ jobs:
           node --version
           npm --version
 
-      - name: Install Playwright system dependencies
-        run: sudo npx playwright install-deps chromium
+      # 3. Install project dependencies
+      - name: Install project dependencies
+        run: npm ci
 
-      - name: Install Playwright browser
-        run: npx playwright install chromium
+      # 4. Update Playwright framework
+      - name: Update Playwright framework
+        run: npm install --save-dev @playwright/test@latest
 
+      # 5. Verify Playwright version
       - name: Verify Playwright installation
         run: npx playwright --version
 
+      # 6. Install Ubuntu system dependencies
+      - name: Install Playwright system dependencies
+        run: sudo npx playwright install-deps chromium
+
+      # 7. Install compatible Chromium browser
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      # 8. Execute TypeScript tests
       - name: Run TypeScript tests
         run: npx playwright test
 
+      # 9. Upload Playwright report
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
