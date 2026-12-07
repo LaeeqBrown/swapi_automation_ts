@@ -11,7 +11,7 @@ on:
 
 jobs:
   typescript-tests:
-    runs-on: [self-hosted, linux, x64, ubuntu, docker, qa-automation]
+    runs-on: [self-hosted, linux, x64, ubuntu, docker, swapi-automation-tests]
 
     steps:
       - name: Checkout repository
