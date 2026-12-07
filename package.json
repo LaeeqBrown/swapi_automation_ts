@@ -1,0 +1,22 @@
+{
+  "name": "swapi_automation_ts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LaeeqBrown/swapi_automation_ts.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LaeeqBrown/swapi_automation_ts/issues"
+  },
+  "homepage": "https://github.com/LaeeqBrown/swapi_automation_ts#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0"
+  }
+}

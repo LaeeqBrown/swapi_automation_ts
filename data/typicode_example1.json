@@ -1,0 +1,5 @@
+{
+  "userId": 1,
+  "title": "personal post entree using typescript",
+  "body": "BODY OF POST - This is a personal post entry using typescript and playwright test framework. The purpose of this post is to demonstrate how to create a new post using the JSONPlaceholder API and validate the response using Playwright's testing capabilities."
+}
