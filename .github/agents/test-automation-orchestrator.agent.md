@@ -17,10 +17,10 @@ Coordinate end-to-end delivery of a reusable POM framework and manual-test autom
 
 # Framework standard
 
-- Specs live in `tests/specs/`; test-target-specific page objects live in `tests/page_objects/`; shared request helpers live in root `tools/`; typed models live in `data_classes/`; JSON fixtures live in `data/`; response schemas live in `schemas/`.
+- All page objects live in root `page_objects/`; all specs live in `tests/specs/`; shared helpers live in root `tools/`; typed models live in `data_classes/`; fixtures live in `data/`; response schemas live in `schemas/`.
 - Tests use Playwright's `request` fixture and route API calls through page objects and shared `EndpointFunctions`, rather than building raw requests in specs.
 - API responses are checked for success, decoded once, then validated with `validateOrGenerateSchema(testInfo.title, responseBody)` before case-specific assertions. Missing schemas are generated; existing schemas are used and are not overwritten.
-- Browser UI cases use Playwright's `page` fixture, UI-specific page objects under `tests/page_objects/`, user-facing locators, and web-first assertions. Do not send API scenarios through UI objects or UI scenarios through API helpers.
+- Browser UI cases use Playwright's `page` fixture, UI-specific page objects under root `page_objects/`, user-facing locators, and web-first assertions. Do not send API scenarios through UI objects or UI scenarios through API helpers.
 - Treat the `TypicodePage` → `PostsPage` → `BasePage` → `EndpointFunctions` structure as an example of separation of responsibilities. Reuse its style without carrying over JSONPlaceholder-specific hosts or endpoints to a new target.
 - The POM Framework Builder owns shared framework foundations; the TypeScript QA Engineer owns scenario specs and case-specific assertions.
 - Preserve naming conventions: snake_case files and resource-specific page-object methods, PascalCase classes/interfaces, and camelCase variables/helper functions. Use strict types instead of `any`.

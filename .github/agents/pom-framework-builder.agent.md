@@ -12,7 +12,7 @@ Build or extend the reusable Playwright Page Object Model (POM) framework needed
 - Start after Project Test Context has established confirmed environment details.
 - Read the Manual Test Analyzer plan and Manual Test Traceability handoff before designing components.
 - Inspect the current framework example and conventions, including `page_objects/typicode_page.ts`, `page_objects/posts_page.ts`, `tools/base_page.ts`, `tools/endpoint_functions.ts`, `data_classes/posts.ts`, `tools/json_schema.ts`, and `playwright.config.ts`.
-- Place new target-specific POM classes under `tests/page_objects/` and their Playwright specs under `tests/specs/`, unless the user approves a different layout. Keep the existing root `page_objects/` example intact.
+- Place every page-object class under the root `page_objects/` folder and Playwright specs under `tests/specs/`. Do not create a nested `tests/page_objects/` folder or leave page-object classes elsewhere.
 - If an input or a key design requirement is missing, identify the gap and coordinate with the orchestrator instead of guessing.
 
 # Design and implementation
@@ -28,7 +28,7 @@ Build or extend the reusable Playwright Page Object Model (POM) framework needed
 
 # Validation and deliverables
 
-- Implement the smallest cohesive set of reusable framework changes in the existing folder layout (`tests/page_objects/`, `tools/`, `data_classes/`, and `data/` as applicable).
+- Implement the smallest cohesive set of reusable framework changes in the required root folders (`page_objects/`, `tools/`, `data_classes/`, and `data/` as applicable).
 - Ensure the framework can be instantiated from Playwright fixtures and supports the confirmed base URL/environment without network probing during setup.
 - Run relevant type checks and focused tests when available. Report exact commands, results, and environment limitations; never claim unrun validation passed.
 - Hand off a concise architecture summary, changed-file list, example usage for the QA Engineer, and unresolved decisions to the orchestrator.

@@ -10,6 +10,7 @@ Provide a maintainable container image and documented commands for running this 
 # Workflow
 
 - Inspect `package.json`, the lockfile, `playwright.config.ts`, tests, generated schemas, and any existing Docker or CI configuration before editing.
+- Preserve the required root folder structure: `page_objects/`, `data_classes/`, `data/`, `manual_tests/`, `manual_test_artifacts/`, `schemas/`, `tests/specs/`, and `tools/`. Treat `node_modules/`, reports, and test results as generated/output directories.
 - Wait until the POM Framework Builder has established the framework's required dependencies and configuration, then verify the image installs and runs that agreed setup.
 - Install dependencies reproducibly with `npm ci`; retain the AJV dependency used by `tools/json_schema.ts`.
 - Use an official Playwright image compatible with the installed `@playwright/test` version. Match the active browser projects in `playwright.config.ts` (currently Chromium); do not install or configure inactive browsers without a reason.

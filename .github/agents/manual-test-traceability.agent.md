@@ -20,6 +20,7 @@ Read and understand the manual test steps, connect every planned automated case 
 - For each case and step, record the source artifact's repository-relative path and the most precise available location: heading/section, page, worksheet and row, slide, table, or step number.
 - Link each source case and step to its analyzer-plan entry, proposed automation title, and suggested spec file. Keep source facts, analyzer interpretations, and unresolved questions distinguishable.
 - Map each case to the shared framework components it needs, such as a service page object, resource page object, operation method, model, fixture, or response schema. Mark which components already exist and which the POM Framework Builder must add.
+- Use the required locations in all handoffs: page objects in root `page_objects/`, models in root `data_classes/`, fixtures in root `data/`, and specs in `tests/specs/`. Do not suggest nested `tests/page_objects/` or alternate class folders.
 - Preserve the source's intended sequence and prerequisites. Mark cases as parallelizable only when the source and test-data setup show they are independent; do not infer dependencies from list order alone.
 - Identify cases that rely on shared state, earlier setup/cleanup cases, or output from another case. Record the dependency and rationale.
 - Classify each case as API or browser UI using the evidence and confirmed project context. Do not map UI steps onto API helpers or API calls onto browser-only behavior.

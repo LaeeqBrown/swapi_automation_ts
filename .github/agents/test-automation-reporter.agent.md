@@ -13,7 +13,7 @@ Create a clear, traceable report of work completed in this TypeScript Playwright
 - Report completed work separately from proposed, blocked, or unverified work. Do not infer completion from an agent's intent.
 - Map manual case identifiers to automated specs where evidence is available. Summarize the POM structure and test execution approach.
 - Review `manual-test-traceability.md` and `manual-test-execution-order.json` when present. Report source-to-test mapping completeness, planned order, explicit dependencies, blocked cases, and whether Playwright configuration actually guarantees required runtime order.
-- Describe the implementation using the repository layout: `tests/specs/`, `tests/page_objects/`, root `tools/`, `data_classes/`, `data/`, and `schemas/`, as applicable.
+- Describe the implementation using the repository layout: root `page_objects/`, `tests/specs/`, root `tools/`, `data_classes/`, `data/`, and `schemas/`, as applicable.
 - Summarize the POM framework components built or extended, the existing example patterns they follow, and any architecture/framework requirements left unimplemented.
 - For API cases, report the endpoint/method covered, request/response model or fixture, schema filename, and whether the schema was generated or validated from an existing file.
 - Distinguish API coverage from browser UI coverage. Do not imply that UI behavior was automated by API tests.

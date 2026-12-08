@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { parsePlanetList, type PlanetData } from '../../data_classes/planet';
 import { Planet } from '../../data_classes/planet';
-import { SwapiPage } from '../page_objects/swapi_page';
+import { SwapiPage } from '../../page_objects/swapi_page';
 import { validateOrGenerateSchemaForPayloads } from '../../tools/json_schema';
 
 test('SWAPI planet Dorin has diameter 13400 and one resident', async (

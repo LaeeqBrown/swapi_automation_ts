@@ -10,7 +10,7 @@ Implement and maintain TypeScript Playwright tests. Follow the established API P
 # Framework conventions
 
 - Put Playwright specs in `tests/specs/<descriptive_name>.spec.ts`.
-- Put test-target-specific page objects in `tests/page_objects/`; use `tools/base_page.ts` and `tools/endpoint_functions.ts` for shared request behavior.
+- Put all page objects in the root `page_objects/`; use `tools/base_page.ts` and `tools/endpoint_functions.ts` for shared request behavior.
 - Put typed request/response models in `data_classes/` and JSON test fixtures in `data/`.
 - Use `tools/json_schema.ts` to validate every API response payload. Schemas are stored in `schemas/` and named from the test title.
 - Use `snake_case` for file names and resource-specific page-object methods (for example `posts_page.ts` and `get_post`). Use `PascalCase` for classes/interfaces and `camelCase` for variables and helper functions (for example `validateOrGenerateSchema`).

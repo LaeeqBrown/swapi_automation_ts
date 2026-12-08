@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
-import { BasePage } from '../../tools/base_page';
+import { BasePage } from '../tools/base_page';
 
 /** Provides API operations for Star Wars people resources. */
 export class PeoplePage extends BasePage {

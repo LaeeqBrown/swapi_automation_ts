@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { parsePlanetList } from '../../data_classes/planet';
-import { SwapiPage } from '../page_objects/swapi_page';
+import { SwapiPage } from '../../page_objects/swapi_page';
 import { validateOrGenerateSchemaForPayloads } from '../../tools/json_schema';
 
 test('SWAPI returns 60 planets across all pages', async ({ request }, testInfo) => {
