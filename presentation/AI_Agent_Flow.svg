@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title description">
+  <title id="title">Configured AI-assisted automation workflow</title>
+  <desc id="description">A human initiates a Copilot orchestrator. Context is established before manual artifacts are analyzed, traced, implemented as page objects and tests, validated, and reported. Human review feeds corrections back to the orchestrator. GitHub Actions is shown separately as the test execution pathway.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#7287a5"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#4fd1c5"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Aptos', 'Segoe UI', sans-serif; fill: #f5f8fc; }
+      .subtitle { font: 400 17px 'Aptos', 'Segoe UI', sans-serif; fill: #adbbcf; }
+      .eyebrow { font: 700 13px 'Aptos', 'Segoe UI', sans-serif; letter-spacing: 2px; fill: #4fd1c5; }
+      .chip { font: 600 14px 'Aptos', 'Segoe UI', sans-serif; fill: #dce5f1; }
+      .step { font: 700 13px 'Aptos', 'Segoe UI', sans-serif; letter-spacing: 1.1px; }
+      .name { font: 700 20px 'Aptos', 'Segoe UI', sans-serif; fill: #f5f8fc; }
+      .detail { font: 400 15px 'Aptos', 'Segoe UI', sans-serif; fill: #adbbcf; }
+      .small { font: 400 13px 'Aptos', 'Segoe UI', sans-serif; fill: #adbbcf; }
+      .bandhead { font: 700 14px 'Aptos', 'Segoe UI', sans-serif; letter-spacing: 1px; fill: #f5f8fc; }
+      .bandtext { font: 500 14px 'Aptos', 'Segoe UI', sans-serif; fill: #dce5f1; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1000" fill="#0b1220"/>
+  <rect x="0" y="0" width="1800" height="8" fill="#4fd1c5"/>
+
+  <text x="60" y="48" class="eyebrow">COPILOT AGENT WORKFLOW</text>
+  <text x="60" y="91" class="title">From project context to reviewed test evidence</text>
+  <text x="60" y="122" class="subtitle">Configured specialist handoffs in .github/agents/ — initiated and coordinated through Copilot, not an autonomous CI agent chain.</text>
+
+  <rect x="60" y="145" width="520" height="42" rx="12" fill="#17263d" stroke="#334764"/>
+  <circle cx="82" cy="166" r="6" fill="#56aeff"/>
+  <text x="98" y="171" class="chip">QE request + project conventions</text>
+  <rect x="640" y="145" width="520" height="42" rx="12" fill="#17263d" stroke="#334764"/>
+  <circle cx="662" cy="166" r="6" fill="#4fd1c5"/>
+  <text x="678" y="171" class="chip">test_preconditions.json + existing POM example</text>
+  <rect x="1220" y="145" width="520" height="42" rx="12" fill="#17263d" stroke="#334764"/>
+  <circle cx="1242" cy="166" r="6" fill="#f6b958"/>
+  <text x="1258" y="171" class="chip">manual_tests/ + manual_test_artifacts/</text>
+
+  <!-- Sequence connectors: left-to-right, then right-to-left, then left-to-right. -->
+  <path d="M580 270 H625" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1160 270 H1205" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1480 340 V365" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1220 440 H1175" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M640 440 H595" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M320 510 V535" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M580 610 H625" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1160 610 H1205" fill="none" stroke="#7287a5" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="200" width="520" height="140" rx="16" fill="#14233a" stroke="#56aeff" stroke-width="2"/>
+    <rect x="60" y="200" width="7" height="140" rx="3" fill="#56aeff"/>
+    <text x="88" y="229" class="step" fill="#56aeff">COORDINATION</text>
+    <text x="88" y="263" class="name">Test Automation Orchestrator</text>
+    <text x="88" y="292" class="detail">Inspects scope and repository; coordinates specialist</text>
+    <text x="88" y="315" class="detail">handoffs, reviews evidence, and reports blockers.</text>
+  </g>
+  <g>
+    <rect x="640" y="200" width="520" height="140" rx="16" fill="#14233a" stroke="#4fd1c5" stroke-width="2"/>
+    <rect x="640" y="200" width="7" height="140" rx="3" fill="#4fd1c5"/>
+    <text x="668" y="229" class="step" fill="#4fd1c5">FIRST HANDOFF · BEFORE ARTIFACTS</text>
+    <text x="668" y="263" class="name">Project Test Context</text>
+    <text x="668" y="292" class="detail">Reads base URL and existing POM patterns; confirms</text>
+    <text x="668" y="315" class="detail">environment constraints before artifact analysis.</text>
+  </g>
+  <g>
+    <rect x="1220" y="200" width="520" height="140" rx="16" fill="#14233a" stroke="#f6b958" stroke-width="2"/>
+    <rect x="1220" y="200" width="7" height="140" rx="3" fill="#f6b958"/>
+    <text x="1248" y="229" class="step" fill="#f6b958">REQUIREMENT ANALYSIS</text>
+    <text x="1248" y="263" class="name">Manual Test Analyzer</text>
+    <text x="1248" y="292" class="detail">Reads manual cases and artifacts; produces a plan</text>
+    <text x="1248" y="315" class="detail">with test intent and shared framework needs.</text>
+  </g>
+
+  <!-- Row 2: flow moves right-to-left. -->
+  <g>
+    <rect x="1220" y="370" width="520" height="140" rx="16" fill="#14233a" stroke="#f6b958" stroke-width="2"/>
+    <rect x="1220" y="370" width="7" height="140" rx="3" fill="#f6b958"/>
+    <text x="1248" y="399" class="step" fill="#f6b958">SOURCE-TO-TEST MAPPING</text>
+    <text x="1248" y="433" class="name">Manual Test Traceability</text>
+    <text x="1248" y="462" class="detail">Maps source steps to planned specs; records evidence,</text>
+    <text x="1248" y="485" class="detail">dependencies, order, and framework requirements.</text>
+  </g>
+  <g>
+    <rect x="640" y="370" width="520" height="140" rx="16" fill="#14233a" stroke="#4fd1c5" stroke-width="2"/>
+    <rect x="640" y="370" width="7" height="140" rx="3" fill="#4fd1c5"/>
+    <text x="668" y="399" class="step" fill="#4fd1c5">SHARED FRAMEWORK</text>
+    <text x="668" y="433" class="name">POM Framework Builder</text>
+    <text x="668" y="462" class="detail">Builds approved reusable components in page_objects/,</text>
+    <text x="668" y="485" class="detail">tools/, data_classes/, and data/ as needed.</text>
+  </g>
+  <g>
+    <rect x="60" y="370" width="520" height="140" rx="16" fill="#14233a" stroke="#4fd1c5" stroke-width="2"/>
+    <rect x="60" y="370" width="7" height="140" rx="3" fill="#4fd1c5"/>
+    <text x="88" y="399" class="step" fill="#4fd1c5">SCENARIO IMPLEMENTATION</text>
+    <text x="88" y="433" class="name">TypeScript QA Engineer</text>
+    <text x="88" y="462" class="detail">Writes approved Playwright specs in tests/specs/</text>
+    <text x="88" y="485" class="detail">using public POM APIs and mapped assertions.</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="60" y="540" width="520" height="140" rx="16" fill="#14233a" stroke="#56aeff" stroke-width="2"/>
+    <rect x="60" y="540" width="7" height="140" rx="3" fill="#56aeff"/>
+    <text x="88" y="569" class="step" fill="#56aeff">CONTAINER ENVIRONMENT · WHEN ASSIGNED</text>
+    <text x="88" y="603" class="name">Docker Test Environment</text>
+    <text x="88" y="632" class="detail">Aligns image and commands with the framework;</text>
+    <text x="88" y="655" class="detail">builds and validates Docker when available.</text>
+  </g>
+  <g>
+    <rect x="640" y="540" width="520" height="140" rx="16" fill="#14233a" stroke="#56aeff" stroke-width="2"/>
+    <rect x="640" y="540" width="7" height="140" rx="3" fill="#56aeff"/>
+    <text x="668" y="569" class="step" fill="#56aeff">ORCHESTRATOR VALIDATION</text>
+    <text x="668" y="603" class="name">Run and inspect evidence</text>
+    <text x="668" y="632" class="detail">Runs the narrowest relevant checks; records exact</text>
+    <text x="668" y="655" class="detail">results and any environment limitations.</text>
+  </g>
+  <g>
+    <rect x="1220" y="540" width="520" height="140" rx="16" fill="#14233a" stroke="#f6b958" stroke-width="2"/>
+    <rect x="1220" y="540" width="7" height="140" rx="3" fill="#f6b958"/>
+    <text x="1248" y="569" class="step" fill="#f6b958">EVIDENCE-BASED REPORT</text>
+    <text x="1248" y="603" class="name">Test Automation Reporter</text>
+    <text x="1248" y="632" class="detail">Summarizes changed files, coverage, actual checks,</text>
+    <text x="1248" y="655" class="detail">workflow steps, and unresolved gaps.</text>
+  </g>
+
+  <path d="M1480 680 V688" fill="none" stroke="#4fd1c5" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrowTeal)"/>
+  <rect x="460" y="690" width="880" height="52" rx="14" fill="#122d35" stroke="#4fd1c5"/>
+  <text x="900" y="712" text-anchor="middle" class="bandhead" fill="#4fd1c5">HUMAN REVIEW &amp; ACCEPTANCE</text>
+  <text x="900" y="731" text-anchor="middle" class="small">Review tests against source artifacts and project standards; feed corrections or blockers back to the orchestrator.</text>
+
+  <rect x="60" y="770" width="1680" height="156" rx="18" fill="#111c2e" stroke="#42536d" stroke-width="1.5"/>
+  <text x="88" y="800" class="bandhead">SEPARATE EXECUTION PATH · GITHUB ACTIONS (NOT AN AI AGENT)</text>
+  <rect x="88" y="818" width="270" height="46" rx="11" fill="#17263d"/>
+  <text x="223" y="847" text-anchor="middle" class="bandtext">Push / pull request</text>
+  <path d="M362 841 H397" fill="none" stroke="#7287a5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="410" y="818" width="350" height="46" rx="11" fill="#17263d"/>
+  <text x="585" y="847" text-anchor="middle" class="bandtext">Self-hosted Ubuntu runner</text>
+  <path d="M764 841 H799" fill="none" stroke="#7287a5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="812" y="818" width="390" height="46" rx="11" fill="#17263d"/>
+  <text x="1007" y="847" text-anchor="middle" class="bandtext">npm ci → npx playwright test</text>
+  <path d="M1206 841 H1241" fill="none" stroke="#7287a5" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="1254" y="818" width="450" height="46" rx="11" fill="#17263d"/>
+  <text x="1479" y="847" text-anchor="middle" class="bandtext">HTML report; Markdown in primary workflow</text>
+  <text x="88" y="897" class="small">Dockerfile exists, but the checked GitHub Actions workflows run Playwright on the runner; they do not explicitly invoke docker run.</text>
+
+  <text x="60" y="956" class="small">Eight profiles define roles, not proof every agent ran. ChatGPT helped design the flow; it is not a configured repo agent.</text>
+</svg>
